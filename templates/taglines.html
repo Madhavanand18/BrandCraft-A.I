@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tool-container">
+
+    <header class="tool-header">
+        <h1>Tagline Generator</h1>
+        <p class="tool-subtitle">
+            Generate powerful brand taglines using AI.  
+            Describe your idea and choose a tone.
+        </p>
+    </header>
+
+    <!-- INPUT FORM -->
+    <form method="POST" action="/taglines" class="tool-form">
+        <div class="form-group">
+            <label for="brand_idea">Brand Idea</label>
+            <textarea
+                id="brand_idea"
+                name="brand_idea"
+                placeholder="Example: A mobile app that helps students learn coding through games"
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="tone">Tone</label>
+            <select id="tone" name="tone">
+                <option value="professional">Professional</option>
+                <option value="creative">Creative</option>
+                <option value="bold">Bold</option>
+                <option value="playful">Playful</option>
+                <option value="minimal">Minimal</option>
+            </select>
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Generate 20 Taglines
+        </button>
+    </form>
+
+    <!-- RESULTS PLACEHOLDER -->
+    <section class="results-container">
+        <h2>Generated Taglines</h2>
+
+        <div class="results-grid">
+    {% if taglines %}
+        {% for line in taglines %}
+            <div class="result-card">{{ line }}</div>
+        {% endfor %}
+    {% else %}
+        <div class="result-placeholder">
+            Your AI-generated taglines will appear here.
+        </div>
+    {% endif %}
+</div>
+
+    </section>
+
+    <!-- NAVIGATION -->
+    <div class="nav-actions">
+        <a href="/brand-basics" class="secondary-btn">← Previous</a>
+        <a href="/descriptions" class="secondary-btn">Next →</a>
+    </div>
+
+</section>
+{% endblock %}

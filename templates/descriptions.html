@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tool-container">
+
+    <header class="tool-header">
+        <h1>Brand Description Generator</h1>
+        <p class="tool-subtitle">
+            Generate compelling brand descriptions using AI —
+            both short pitch-style and detailed paragraph versions.
+        </p>
+    </header>
+
+    <!-- INPUT FORM -->
+    <form method="POST" action="/descriptions" class="tool-form">
+        <div class="form-group">
+            <label for="brand_idea">Brand Idea</label>
+            <textarea
+                id="brand_idea"
+                name="brand_idea"
+                placeholder="Example: An ed-tech platform that helps children learn coding through interactive games"
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="tone">Tone</label>
+            <select id="tone" name="tone">
+                <option value="professional">Professional</option>
+                <option value="creative">Creative</option>
+                <option value="friendly">Friendly</option>
+                <option value="bold">Bold</option>
+                <option value="minimal">Minimal</option>
+            </select>
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Generate Brand Descriptions
+        </button>
+    </form>
+
+    <!-- RESULTS -->
+    <section class="results-container">
+
+        <h2>Short Brand Descriptions</h2>
+        <div class="results-grid">
+            {% if short_descriptions %}
+                {% for item in short_descriptions %}
+                    <div class="result-card">{{ item }}</div>
+                {% endfor %}
+            {% else %}
+        <div class="result-placeholder">
+            Short pitch-style descriptions will appear here.
+        </div>
+    {% endif %}
+</div>
+
+
+        <h2 style="margin-top: 40px;">Detailed Brand Descriptions</h2>
+        <div class="results-grid">
+    {% if long_descriptions %}
+        {% for item in long_descriptions %}
+            <div class="result-card">{{ item }}</div>
+        {% endfor %}
+    {% else %}
+        <div class="result-placeholder">
+            Paragraph-style brand descriptions will appear here.
+        </div>
+    {% endif %}
+</div>
+
+
+    </section>
+
+    <!-- NAVIGATION -->
+    <div class="nav-actions">
+        <a href="/taglines" class="secondary-btn">← Previous</a>
+        <a href="/voice" class="secondary-btn">Next →</a>
+    </div>
+
+</section>
+{% endblock %}

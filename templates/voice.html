@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tool-container">
+
+    <header class="tool-header">
+        <h1>Brand Voice Generator</h1>
+        <p class="tool-subtitle">
+            Define how your brand speaks — tone, personality, and communication style.
+        </p>
+    </header>
+
+    <!-- INPUT FORM -->
+    <form method="POST" action="/voice" class="tool-form">
+        <div class="form-group">
+            <label for="brand_idea">Brand Idea</label>
+            <textarea
+                id="brand_idea"
+                name="brand_idea"
+                placeholder="Example: A learning platform that teaches coding to children using games"
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="audience">Target Audience</label>
+            <input
+                type="text"
+                id="audience"
+                name="audience"
+                placeholder="Example: Parents and children aged 8–14"
+                required
+            />
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Generate Brand Voice
+        </button>
+    </form>
+
+    <!-- RESULTS -->
+    <section class="results-container">
+
+        <h2>Brand Voice Styles</h2>
+        <div class="results-grid">
+    {% if voice_styles %}
+        {% for item in voice_styles %}
+            <div class="result-card">{{ item }}</div>
+        {% endfor %}
+    {% else %}
+        <div class="result-placeholder">
+            Brand voice styles will appear here.
+        </div>
+    {% endif %}
+</div>
+
+
+        <h2 style="margin-top: 40px;">Brand Voice Guidelines</h2>
+        <div class="results-grid">
+    {% if voice_guidelines %}
+        {% for item in voice_guidelines %}
+            <div class="result-card">{{ item }}</div>
+        {% endfor %}
+    {% else %}
+        <div class="result-placeholder">
+            Brand voice guidelines will appear here.
+        </div>
+    {% endif %}
+</div>
+
+
+    </section>
+
+    <!-- NAVIGATION -->
+    <div class="nav-actions">
+        <a href="/descriptions" class="secondary-btn">← Previous</a>
+        <a href="/colors" class="secondary-btn">Next →</a>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BrandCraft – Color Palette Generator</title>
+
+    <!-- Google Font (clean, professional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-light: #f9fafb;
+            --bg-dark: #0f172a;
+            --card-light: #ffffff;
+            --card-dark: #020617;
+            --text-light: #020617;
+            --text-dark: #e5e7eb;
+            --accent: #38bdf8;
+            --border-light: #e5e7eb;
+            --border-dark: #1e293b;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        body.dark {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 24px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .toggle-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* INPUT CARD */
+        .input-card {
+            background: var(--card-light);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+
+        body.dark .input-card {
+            background: var(--card-dark);
+            border-color: var(--border-dark);
+        }
+
+        .input-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .input-row input {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            font-size: 14px;
+        }
+
+        body.dark .input-row input {
+            background: #020617;
+            border-color: var(--border-dark);
+            color: #e5e7eb;
+        }
+
+        .generate-btn {
+            margin-top: 16px;
+            padding: 12px;
+            width: 100%;
+            border-radius: 10px;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* PALETTE SECTIONS */
+        .palette-section {
+            margin-bottom: 60px;
+        }
+
+        .palette-section h2 {
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .palette-card {
+            background: var(--card-light);
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        body.dark .palette-card {
+            background: var(--card-dark);
+            border-color: var(--border-dark);
+        }
+
+        .palette-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .palette-card.selected {
+            outline: 3px solid var(--accent);
+        }
+
+        .palette-colors {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .palette-color {
+            flex: 1;
+            height: 44px;
+            border-radius: 8px;
+        }
+
+        .palette-meta {
+            font-size: 13px;
+            opacity: 0.85;
+            word-break: break-all;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 80px;
+            text-align: center;
+            font-size: 13px;
+            opacity: 0.6;
+        }
+        .category-hint{
+  margin: 6px 0 14px;
+  font-size: 14px;
+  opacity: .75;
+}
+
+.palette-meta{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.hex-row code{
+  margin-right:8px;
+  font-size:12px;
+}
+
+.hover-hint{
+  font-size:12px;
+  opacity:.65;
+  display:none;
+}
+
+.palette-card:hover .hover-hint{
+  display:block;
+}
+
+.selected-flag{
+  display:none;
+  font-size:12px;
+  font-weight:600;
+  color:var(--accent);
+}
+
+.palette-card.selected .selected-flag{
+  display:block;
+}
+
+    </style>
+</head>
+
+<body>
+<div class="page-wrapper">
+
+    <div class="page-header">
+        <h1>🎨 Brand Color Explorer</h1>
+        <button class="toggle-btn" onclick="toggleMode()">Dark / Light</button>
+    </div>
+
+    <!-- INPUT -->
+    <form method="POST" class="input-card">
+        <h2>Describe Your Brand</h2>
+        <p>Enter your brand idea to generate tailored color palettes.</p>
+
+        <div class="input-row">
+            <input type="text" name="brand_name" placeholder="Brand name (e.g. CarX Street)" required>
+            <input type="text" name="industry" placeholder="Industry (e.g. Car Showroom)" required>
+        </div>
+
+        <button class="generate-btn">Generate Color Palettes</button>
+    </form>
+
+    <!-- SIMPLE -->
+    <section class="palette-section">
+  <h2>Simple & Minimal</h2>
+  <p class="category-hint">
+    Clean, readable palettes that work great for {{ industry | default('modern products') }}.
+  </p>
+
+  <div class="palette-grid">
+    {% for palette in palettes.simple %}
+    <div class="palette-card" onclick="selectPalette(this)">
+      <div class="palette-colors">
+        {% for color in palette %}
+        <div class="palette-color" style="--bg: {{ color | trim }}"></div>
+        {% endfor %}
+      </div>
+
+      <div class="palette-meta">
+        <span class="hex-row">
+          {% for color in palette %}
+            <code>{{ color | trim }}</code>
+          {% endfor %}
+        </span>
+        <span class="hover-hint">
+          Ideal for clean layouts and long reading sessions.
+        </span>
+        <span class="selected-flag">✓ Selected</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+    <!-- ELEGANT -->
+    <section class="palette-section">
+  <h2>Elegant & Beautiful</h2>
+  <p class="category-hint">
+    Calm, refined combinations suited for premium {{ industry | default('brands') }}.
+  </p>
+
+  <div class="palette-grid">
+    {% for palette in palettes.elegant %}
+    <div class="palette-card" onclick="selectPalette(this)">
+      <div class="palette-colors">
+        {% for color in palette %}
+        <div class="palette-color" style="--bg: {{ color | trim }}"></div>
+        {% endfor %}
+      </div>
+
+      <div class="palette-meta">
+        <span class="hex-row">
+          {% for color in palette %}
+            <code>{{ color | trim }}</code>
+          {% endfor %}
+        </span>
+        <span class="hover-hint">
+          Adds polish and trust—great for showrooms and portfolios.
+        </span>
+        <span class="selected-flag">✓ Selected</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+    <!-- BOLD -->
+    <section class="palette-section">
+  <h2>Bold & Energetic</h2>
+  <p class="category-hint">
+    High-impact colors that grab attention in {{ industry | default('marketing') }}.
+  </p>
+
+  <div class="palette-grid">
+    {% for palette in palettes.bold %}
+    <div class="palette-card" onclick="selectPalette(this)">
+      <div class="palette-colors">
+        {% for color in palette %}
+        <div class="palette-color" style="--bg: {{ color | trim }}"></div>
+        {% endfor %}
+      </div>
+
+      <div class="palette-meta">
+        <span class="hex-row">
+          {% for color in palette %}
+            <code>{{ color | trim }}</code>
+          {% endfor %}
+        </span>
+        <span class="hover-hint">
+          Eye-catching—best for launches, promos, and hero sections.
+        </span>
+        <span class="selected-flag">✓ Selected</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+    <!-- PROFESSIONAL -->
+    <section class="palette-section">
+  <h2>Professional & Corporate</h2>
+  <p class="category-hint">
+    Reliable, business-ready palettes for {{ industry | default('corporate use') }}.
+  </p>
+
+  <div class="palette-grid">
+    {% for palette in palettes.professional %}
+    <div class="palette-card" onclick="selectPalette(this)">
+      <div class="palette-colors">
+        {% for color in palette %}
+        <div class="palette-color" style="--bg: {{ color | trim }}"></div>
+        {% endfor %}
+      </div>
+
+      <div class="palette-meta">
+        <span class="hex-row">
+          {% for color in palette %}
+            <code>{{ color | trim }}</code>
+          {% endfor %}
+        </span>
+        <span class="hover-hint">
+          Safe, timeless, and trusted across industries.
+        </span>
+        <span class="selected-flag">✓ Selected</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+    <div class="footer">
+        BrandCraft © AI Branding Agent
+    </div>
+
+</div>
+
+<script>
+    function toggleMode() {
+        document.body.classList.toggle("dark");
+    }
+
+    function selectPalette(card) {
+        document.querySelectorAll(".palette-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+    }
+
+    document.querySelectorAll(".palette-color").forEach(el => {
+        el.style.backgroundColor = el.style.getPropertyValue("--bg");
+    });
+</script>
+
+</body>
+</html>

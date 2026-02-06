@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>BrandCraft</title>
+
+    <!-- Roboto Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+        <span class="logo">BrandCraft</span>
+    </div>
+
+    <nav class="nav-center">
+        <a href="/">Home</a>
+        <a href="/taglines">Taglines</a>
+        <a href="/descriptions">Descriptions</a>
+        <a href="/voice">Voice</a>
+        <a href="/colors">Colors</a>
+        <a href="/fonts">Fonts</a>
+        <a href="/bio">Bio</a>
+        <a href="/hashtags">Hashtags</a>
+        <a href="/final-kit">Final Kit</a>
+    </nav>
+
+    <div class="nav-right">
+        <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+</header>
+
+<main class="page-container">
+    {% block content %}{% endblock %}
+</main>
+
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>
