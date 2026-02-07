@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Font Pair Generator | BrandCraft</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="tool-page">
+
+<header class="topbar">
+    <h1>Font Pair Generator</h1>
+    <p>AI-generated typography combinations for your brand</p>
+</header>
+
+<section class="tool-container">
+
+    <!-- INPUT FORM -->
+    <form method="POST" class="tool-form">
+        <input type="text" name="brand_name" placeholder="Brand Name" required>
+        <input type="text" name="industry" placeholder="Industry (e.g. Tech, Fashion)" required>
+        <input type="text" name="tone" placeholder="Brand Tone (optional)">
+        <button type="submit">Generate Font Pairs</button>
+    </form>
+
+    <!-- RESULTS -->
+    {% if fonts %}
+    <section class="results">
+        <h2>Recommended Font Pairs</h2>
+
+        <div class="font-grid">
+            {% for font in fonts %}
+            <div class="font-card">
+                <h3>{{ font.heading }}</h3>
+                <p class="body-font">{{ font.body }}</p>
+                {% if font.reason %}
+                <p class="reason">{{ font.reason }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+</section>
+
+<nav class="bottom-nav">
+    <a href="/colors">← Colors</a>
+    <a href="/bio">Next → Social Bio</a>
+</nav>
+
+</body>
+</html>

@@ -1,16 +1,26 @@
+# -------------------------
+# IMPORTS
+# -------------------------
 from flask import Flask, render_template, request
 import os
-
-app = Flask(__name__)
-
-# -----------------------------------
-# AI ENGINE — GROQ (CORE, REUSABLE)
-# -----------------------------------
-
-from groq import Groq
 from dotenv import load_dotenv
 
+from groq import Groq
+import google.generativeai as genai
+
+# -------------------------
+# ENV + AI SETUP
+# -------------------------
 load_dotenv()
+
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+model = genai.GenerativeModel("models/gemini-flash-latest")
+
+# -------------------------
+# FLASK APP
+# -------------------------
+app = Flask(__name__)
+
 
 # Initialize Groq client using API key from .env
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
@@ -323,6 +333,70 @@ Industry:
 # BRAND BASICS AI ENGINE
 # -------------------------
 
+def generate_fonts_ai(brand_name, industry, tone):
+    try:
+        prompt = f"""
+You are a branding expert.
+
+Generate 8 professional FONT PAIRS.
+Each pair must include:
+- Heading Font
+- Body Font
+- Short usage note (1 line)
+
+Rules:
+- Clean
+- Modern
+- Suitable for real products
+- No emojis
+- No markdown
+- Plain text only
+
+Brand Name: {brand_name}
+Industry: {industry}
+Brand Tone: {tone}
+
+Format EXACTLY like this:
+
+PAIR 1
+Heading: Font Name
+Body: Font Name
+Usage: short line
+
+PAIR 2
+Heading: Font Name
+Body: Font Name
+Usage: short line
+"""
+
+        response = model.generate_content(prompt)
+        raw = response.text.strip()
+
+        pairs = []
+        current = {}
+
+        for line in raw.splitlines():
+            line = line.strip()
+
+            if line.startswith("PAIR"):
+                if current:
+                    pairs.append(current)
+                current = {}
+            elif line.lower().startswith("heading"):
+                current["heading"] = line.split(":", 1)[1].strip()
+            elif line.lower().startswith("body"):
+                current["body"] = line.split(":", 1)[1].strip()
+            elif line.lower().startswith("usage"):
+                current["usage"] = line.split(":", 1)[1].strip()
+
+        if current:
+            pairs.append(current)
+
+        return pairs
+
+    except Exception as e:
+        print("Fonts AI Error:", e)
+        return []
 
 
 # -------------------------
@@ -371,7 +445,7 @@ def descriptions():
             )
             short_desc = result.get("short", [])
             long_desc = result.get("long", [])
-
+    
     return render_template(
         "descriptions.html",
         short_descriptions=short_desc,
@@ -428,9 +502,31 @@ def colors():
     )
 
 
-@app.route("/fonts")
+# -------------------------
+# FONTS PAGE
+# -------------------------
+
+@app.route("/fonts", methods=["GET", "POST"])
 def fonts():
-    return "<h1>Font Pairing Generator (Coming Soon)</h1>"
+    font_results = []
+
+    if request.method == "POST":
+        brand_name = request.form.get("brand_name")
+        industry = request.form.get("industry")
+        tone = request.form.get("tone")
+
+        if brand_name and industry:
+            font_results = generate_fonts_ai(
+                brand_name=brand_name,
+                industry=industry,
+                tone=tone or "professional"
+            )
+
+    return render_template(
+        "fonts.html",
+        fonts=font_results
+    )
+
 
 @app.route("/bio")
 def bio():

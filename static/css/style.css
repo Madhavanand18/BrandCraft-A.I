@@ -249,3 +249,103 @@ body {
   color: var(--muted);
   text-align: center;
 }
+/* =========================
+   FONTS PAGE STYLES
+   ========================= */
+
+.tool-page {
+    background: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+.topbar {
+    padding: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.topbar h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.topbar p {
+    color: var(--muted-text);
+}
+
+/* Form */
+.tool-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.tool-form input {
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+.tool-form button {
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: none;
+    background: #3b82f6; /* calm professional blue */
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tool-form button:hover {
+    opacity: 0.9;
+}
+
+/* Results */
+.results {
+    margin-top: 2rem;
+}
+
+.font-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.font-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+.font-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+}
+
+.font-card .body-font {
+    font-size: 1rem;
+    color: var(--muted-text);
+}
+
+.font-card .reason {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    color: var(--muted-text);
+}
+
+/* Bottom nav */
+.bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    margin: 3rem 0;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: #3b82f6;
+    font-weight: 500;
+}
